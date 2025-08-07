@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: django-blog
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn blog_platform.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: blog_platform.settings
+      - key: SECRET_KEY
+        value: YOUR_SECRET_KEY_HERE
+      - key: DEBUG
+        value: False
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
